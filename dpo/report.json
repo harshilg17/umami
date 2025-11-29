@@ -1,0 +1,802 @@
+{
+  "generatedAt": "2025-11-29T16:47:20.576Z",
+  "root": ".",
+  "detectedFramework": {
+    "framework": "nextjs",
+    "uiLibraries": []
+  },
+  "totals": {
+    "filesScanned": 657,
+    "findings": 27,
+    "nonCompliant": 27,
+    "analytics": 0,
+    "storage": 2
+  },
+  "findings": [
+    {
+      "file": "cypress/e2e/api-team.cy.ts",
+      "line": 31,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n        method: 'POST',\n        url: '/api/teams',\n        headers: {\n          'Content-Type': 'application/json',\n          Authorization: Cypress.env('authorization'),\n        },\n        body: teamCreate,\n      }).then(response => {\n        teamId = response.body[0].id;\n        expect(response.status).to.eq(200);\n        expect(response.body[0]).to.have.property('name', 'cypress');\n        expect(response.body[1]).to.have.property('role', 'team-owner');\n      })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Data Minimization",
+        "Security of Data in Transit",
+        "Access Control",
+        "Data Transfer to Backend"
+      ],
+      "agentSummary": "Transfers personal data to backend services before user consent is obtained.",
+      "recommendedAction": "Implement consent gating for all API calls. Introduce a consent management step (CMP) or feature flag so frontend does not send or process personal data until explicit user consent is recorded. Minimize payloads sent to backend (only essential fields), validate and sanitize data on server side, enforce TLS in transit, and review E2E tests to mock or seed data instead of performing real transfers pre-consent.",
+      "grouping": "API data transfer before consent"
+    },
+    {
+      "file": "cypress/e2e/api-team.cy.ts",
+      "line": 65,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n        method: 'POST',\n        url: `/api/teams/${teamId}`,\n        headers: {\n          'Content-Type': 'application/json',\n          Authorization: Cypress.env('authorization'),\n        },\n        body: teamUpdate,\n      }).then(response => {\n        expect(response.status).to.eq(200);\n        expect(response.body).to.have.property('id', teamId);\n        expect(response.body).to.have.property('name', 'cypressUpdate');\n      })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Data Minimization",
+        "Security of Data in Transit",
+        "Access Control"
+      ],
+      "agentSummary": "Transfers personal data to backend services before user consent is obtained during team update.",
+      "recommendedAction": "Gate this update API behind consent verification. Ensure only minimal, consented data is transmitted. Add server-side checks to reject unauthenticated/undisclosed transfers. Update tests to mock backend interactions or require consent first. Enforce data minimization and secure transport.",
+      "grouping": "API data transfer before consent"
+    },
+    {
+      "file": "cypress/e2e/api-user.cy.ts",
+      "line": 31,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n      method: 'GET',\n      url: '/api/admin/users',\n      headers: {\n        'Content-Type': 'application/json',\n        Authorization: Cypress.env('authorization'),\n      },\n    }).then(response => {\n      expect(response.status).to.eq(200);\n      expect(response.body.data[0]).to.have.property('id');\n      expect(response.body.data[0]).to.have.property('username');\n      expect(response.body.data[0]).to.have.property('password');\n      expect(response.body.data[0]).to.have.property('role');\n    })",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "critical",
+      "themes": [
+        "Sensitive Data Exposure",
+        "Authentication Credentials",
+        "Data Minimization",
+        "Access Control"
+      ],
+      "agentSummary": "Password/credential data appears in API responses and is being transferred before consent.",
+      "recommendedAction": "Immediately remove passwords from API responses (never expose credentials). Do not transfer or expose authentication details pre-consent. Implement proper authentication flow, store credentials securely (hashed, salted), and enforce consent gating for any user data access. Review test fixtures to ensure they do not expose or rely on real credentials.",
+      "grouping": "Credential leakage risk"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 13,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n        method: 'POST',\n        url: '/api/teams',\n        headers: {\n          'Content-Type': 'application/json',\n          Authorization: Cypress.env('authorization'),\n        },\n        body: teamCreate,\n      }).then(response => {\n        teamId = response.body[0].id;\n        expect(response.status).to.eq(200);\n        expect(response.body[0]).to.have.property('name', 'cypress');\n        expect(response.body[1]).to.have.property('role', 'team-owner');\n      })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Data Minimization",
+        "Security of Data in Transit"
+      ],
+      "agentSummary": "Transfers personal data to backend services before user consent is obtained (website creation).",
+      "recommendedAction": "Require consent prior to any data transfer. Gate website creation API behind consent checks. Apply data minimization (only necessary fields), ensure secure transmission, and adjust tests to mock external calls where possible.",
+      "grouping": "API data transfer before consent"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 33,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n        method: 'POST',\n        url: '/api/websites',\n        headers: {\n          'Content-Type': 'application/json',\n          Authorization: Cypress.env('authorization'),\n        },\n        body: websiteCreate,\n      }).then(response => {\n        websiteId = response.body.id;\n        expect(response.status).to.eq(200);\n        expect(response.body).to.have.property('name', 'Cypress Website');\n        expect(response.body).to.have.property('domain', 'cypress.com');\n      })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "data-transfer-governance"
+      ],
+      "agentSummary": "Name: Transfers personal data to backend services before consent.",
+      "recommendedAction": "Wrap outbound requests with consent checks or defer calls until a lawful basis is confirmed.",
+      "grouping": "transfer"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 51,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n      method: 'POST',\n      url: '/api/websites',\n      headers: {\n        'Content-Type': 'application/json',\n        Authorization: Cypress.env('authorization'),\n      },\n      body: {\n        name: 'Team Website',\n        domain: 'teamwebsite.com',\n        teamId: teamId,\n      },\n    }).then(response => {\n      expect(response.status).to.eq(200);\n      expect(response.body).to.have.property('name', 'Team Website');\n      expect(response.body).to.have.property('domain', 'teamwebsite.com');\n    })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Data Minimization",
+        "Access Control"
+      ],
+      "agentSummary": "Transfers data to backend during website creation before user consent.",
+      "recommendedAction": "Ensure consent is captured before any website data is sent to backend. Minimize transmitted data, and adjust tests to mock backend interactions or require consent. Implement server-side validation and logging of consent state.",
+      "grouping": "API data transfer before consent"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 51,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n      method: 'POST',\n      url: '/api/websites',\n      headers: {\n        'Content-Type': 'application/json',\n        Authorization: Cypress.env('authorization'),\n      },\n      body: {\n        name: 'Team Website',\n        domain: 'teamwebsite.com',\n        teamId: teamId,\n      },\n    })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Data Minimization",
+        "Access Control"
+      ],
+      "agentSummary": "Duplicate transfer during website creation before consent; potential data exposure.",
+      "recommendedAction": "Consolidate and gate all website creation flows behind consent. Apply data minimization, remove unnecessary fields, and ensure test harness uses mocks. Implement consent state checks in backend.",
+      "grouping": "API data transfer before consent"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 74,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n        method: 'POST',\n        url: '/api/websites',\n        headers: {\n          'Content-Type': 'application/json',\n          Authorization: Cypress.env('authorization'),\n        },\n        body: { ...websiteCreate, id: fixedId },\n      }).then(response => {\n        expect(response.status).to.eq(200);\n        expect(response.body).to.have.property('id', fixedId);\n        expect(response.body).to.have.property('name', 'Cypress Website');\n        expect(response.body).to.have.property('domain', 'cypress.com');\n\n        // cleanup\n        cy.request({\n          method: 'DELETE',\n          url: `/api/websites/${fixedId}`,\n          headers: {\n            'Content-Type': 'application/json',\n            Authorization: Cypress.env('authorization'),\n          },\n        });\n      })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Data Minimization",
+        "Security of Data in Transit"
+      ],
+      "agentSummary": "POST /api/websites transmits data before consent; response may reveal sensitive fields.",
+      "recommendedAction": "Gate creation responses behind consent checks. Review response payloads to remove non-essential or sensitive fields. Enforce TLS, data minimization, and consider server-side consent validation before processing requests.",
+      "grouping": "API data transfer before consent"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 102,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n      method: 'GET',\n      url: '/api/websites',\n      headers: {\n        'Content-Type': 'application/json',\n        Authorization: Cypress.env('authorization'),\n      },\n    }).then(response => {\n      expect(response.status).to.eq(200);\n      expect(response.body.data[0]).to.have.property('id');\n      expect(response.body.data[0]).to.have.property('name');\n      expect(response.body.data[0]).to.have.property('domain');\n    })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Data Minimization",
+        "Security of Data in Transit"
+      ],
+      "agentSummary": "GET /api/websites retrieves data pre-consent; exposure risk persists.",
+      "recommendedAction": "Block data retrieval until consent is obtained. Implement server-side consent enforcement and return only non-sensitive metadata if allowed. Use pagination and filtering to minimize data exposure. Update tests to mock data without real pre-consent access.",
+      "grouping": "API data transfer before consent"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 118,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n      method: 'GET',\n      url: `/api/websites/${websiteId}`,\n      headers: {\n        'Content-Type': 'application/json',\n        Authorization: Cypress.env('authorization'),\n      },\n    }).then(response => {\n      expect(response.status).to.eq(200);\n      expect(response.body).to.have.property('name', 'Cypress Website');\n      expect(response.body).to.have.property('domain', 'cypress.com');\n    })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Data Minimization",
+        "Access Control"
+      ],
+      "agentSummary": "GET /api/websites/{websiteId} exposes website details before consent.",
+      "recommendedAction": "Enforce consent gating for detailed data access. Return only essential fields when consent is present. Audit response payloads to remove sensitive data and ensure secure transport.",
+      "grouping": "API data transfer before consent"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 135,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n        method: 'POST',\n        url: `/api/websites/${websiteId}`,\n        headers: {\n          'Content-Type': 'application/json',\n          Authorization: Cypress.env('authorization'),\n        },\n        body: websiteUpdate,\n      }).then(response => {\n        websiteId = response.body.id;\n        expect(response.status).to.eq(200);\n        expect(response.body).to.have.property('name', 'Cypress Website Updated');\n        expect(response.body).to.have.property('domain', 'cypressupdated.com');\n      })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Data Minimization",
+        "Access Control"
+      ],
+      "agentSummary": "POST /api/websites/{websiteId} updates data before consent; potential pre-consent processing.",
+      "recommendedAction": "Require explicit user consent before modification of website data. Gate update operations behind consent, minimize payload, and validate server-side. Update tests to mock backend calls in pre-consent contexts.",
+      "grouping": "API data transfer before consent"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 16,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n      method: 'POST',\n      url: '/api/auth/login',\n      body: {\n        username,\n        password,\n      },\n    })\n      .then(response => {\n        Cypress.env('authorization', `bearer ${response.body.token}`);\n        window.localStorage.setItem('umami.auth', JSON.stringify(response.body.token));\n      })\n      .its('status')\n      .should('eq', 200)",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Authentication Security",
+        "Data Minimization"
+      ],
+      "agentSummary": "Login flow uses password transmission before consent; credentials flow occurs upfront.",
+      "recommendedAction": "Do not send credentials or authentication tokens pre-consent. Move authentication steps behind explicit user consent or require pre-authentication only in a compliant sign-in flow with clear purpose limitation. Ensure credentials are never stored in localStorage in plain text; use secure httpOnly cookies and token rotation.",
+      "grouping": "Pre-consent authentication"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 16,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n      method: 'POST',\n      url: '/api/auth/login',\n      body: {\n        username,\n        password,\n      },\n    })\n      .then(response => {\n        Cypress.env('authorization', `bearer ${response.body.token}`);\n        window.localStorage.setItem('umami.auth', JSON.stringify(response.body.token));\n      })\n      .its('status')",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Authentication Security",
+        "Data Minimization"
+      ],
+      "agentSummary": "Login call transmits password prior to consent; token handling occurs in test env.",
+      "recommendedAction": "Adopt consent-gated authentication in tests; avoid logging in or transmitting credentials before consent in any environment. Use mock tokens for tests and ensure real credentials are never stored in client storage. Align with regulatory requirements for purpose limitation.",
+      "grouping": "Pre-consent authentication"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 16,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n      method: 'POST',\n      url: '/api/auth/login',\n      body: {\n        username,\n        password,\n      },\n    })\n      .then(response => {\n        Cypress.env('authorization', `bearer ${response.body.token}`);\n        window.localStorage.setItem('umami.auth', JSON.stringify(response.body.token));\n      })",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Authentication Security",
+        "Data Minimization"
+      ],
+      "agentSummary": "Repeated pre-consent password transfer during login in test support code.",
+      "recommendedAction": "Remove real credential handling from pre-consent flows in tests. Introduce simulated or mocked authentication paths that do not involve actual user credentials until consent is given. Store tokens securely if needed and avoid exposing credentials in test artifacts.",
+      "grouping": "Pre-consent authentication"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 26,
+      "type": "tracking-storage",
+      "snippet": "window.localStorage.setItem('umami.auth', JSON.stringify(response.body.token))",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Tracking & Analytics",
+        "Data Minimization"
+      ],
+      "agentSummary": "Tracking/storage operations occur before consent is confirmed.",
+      "recommendedAction": "Move all tracking and storage operations behind explicit user consent. Delay localStorage writes, cookies, and tracking scripts until consent is captured. Consider using a consent banner and server-side analytics with opt-in configuration. Ensure data processing aligns with user choices.",
+      "grouping": "Tracking before consent"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 16,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n      method: 'POST',\n      url: '/api/auth/login',\n      body: {\n        username,\n        password,\n      },\n    })",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "data-transfer-governance"
+      ],
+      "agentSummary": "Password: Transfers personal data to backend services before consent.",
+      "recommendedAction": "Wrap outbound requests with consent checks or defer calls until a lawful basis is confirmed.",
+      "grouping": "transfer"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 34,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n    method: 'POST',\n    url: '/api/websites',\n    headers: {\n      'Content-Type': 'application/json',\n      Authorization: Cypress.env('authorization'),\n    },\n    body: {\n      id: uuid(),\n      createdBy: '41e2b680-648e-4b09-bcd7-3e2b10c06264',\n      name: name,\n      domain: domain,\n    },\n  }).then(response => {\n    expect(response.status).to.eq(200);\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Data Minimization",
+        "Access Control"
+      ],
+      "agentSummary": "Website creation posts data before consent; multiple test variants.",
+      "recommendedAction": "Ensure consent gating for website creation flows in tests. Mock backend calls or require consent before performing post operations. Minimize payloads and validate consent state on the server.",
+      "grouping": "API data transfer before consent"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 34,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n    method: 'POST',\n    url: '/api/websites',\n    headers: {\n      'Content-Type': 'application/json',\n      Authorization: Cypress.env('authorization'),\n    },\n    body: {\n      id: uuid(),\n      createdBy: '41e2b680-648e-4b09-bcd7-3e2b10c06264',\n      name: name,\n      domain: domain,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Data Minimization",
+        "Access Control"
+      ],
+      "agentSummary": "Duplicate pre-consent website creation transfer in test support code.",
+      "recommendedAction": "Consolidate test flows to enforce consent gating for all website creation paths. Use mocks for backend interactions and ensure pre-consent data is not transmitted. Review test data handling and purge unnecessary fields.",
+      "grouping": "API data transfer before consent"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 66,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n    method: 'POST',\n    url: '/api/users',\n    headers: {\n      'Content-Type': 'application/json',\n      Authorization: Cypress.env('authorization'),\n    },\n    body: {\n      username: username,\n      password: password,\n      role: role,\n    },\n  }).then(response => {\n    expect(response.status).to.eq(200);\n  })",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Data Minimization",
+        "Access Control"
+      ],
+      "agentSummary": "Creating users transmits credentials or sensitive fields before consent.",
+      "recommendedAction": "Avoid sending user credentials or sensitive fields pre-consent. Gate user creation behind consent when applicable, or mock creation in tests. Ensure responses do not leak password data and apply strict access controls for user data.",
+      "grouping": "Pre-consent user creation"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 66,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n    method: 'POST',\n    url: '/api/users',\n    headers: {\n      'Content-Type': 'application/json',\n      Authorization: Cypress.env('authorization'),\n    },\n    body: {\n      username: username,\n      password: password,\n      role: role,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "Consent Management",
+        "Data Minimization",
+        "Access Control"
+      ],
+      "agentSummary": "Duplicate pre-consent user creation attempt leaking sensitive fields.",
+      "recommendedAction": "Implement data minimization in test flows; avoid returning or handling passwords in responses. Gate user-related operations behind consent and use mock data where possible.",
+      "grouping": "Pre-consent user creation"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 97,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n    method: 'POST',\n    url: '/api/teams',\n    headers: {\n      'Content-Type': 'application/json',\n      Authorization: Cypress.env('authorization'),\n    },\n    body: {\n      name: name,\n    },\n  }).then(response => {\n    expect(response.status).to.eq(200);\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent management",
+        "data minimisation",
+        "secure transfers",
+        "privacy by design"
+      ],
+      "agentSummary": "Test code triggers a backend data transfer (POST /api/teams) before user consent is established, potentially exposing personal data without prior consent.",
+      "recommendedAction": "Gate the API call behind an explicit consent state. In production, enforce consent checks server-side and prevent processing or transferring user data until consent has been obtained. For tests, mock or stub backend calls rather than performing real transfers before consent. Implement a consent mechanism or feature-flag that disables data transfer until consent is granted; log and alert on any pre-consent transfers.",
+      "grouping": "data-transfer"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 97,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n    method: 'POST',\n    url: '/api/teams',\n    headers: {\n      'Content-Type': 'application/json',\n      Authorization: Cypress.env('authorization'),\n    },\n    body: {\n      name: name,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent management",
+        "data minimisation",
+        "privacy by design"
+      ],
+      "agentSummary": "Duplicate finding: test code transfers personal data to backend services before consent is established, risking pre-consent processing.",
+      "recommendedAction": "Same remediation as the related finding: ensure consent gating in production and mock data transfers in tests. Introduce explicit consent checks before any data transfer calls and enforce them on the server side. Use mocks in test suites to avoid real data transfers prior to consent.",
+      "grouping": "data-transfer"
+    },
+    {
+      "file": "src/tracker/index.js",
+      "line": 147,
+      "type": "tracking-storage",
+      "snippet": "localStorage.getItem('umami.disabled')",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent management",
+        "tracking transparency",
+        "data minimisation"
+      ],
+      "agentSummary": "Tracking storage reads (e.g., umami.disabled) or initialisation before user consent is confirmed, enabling pre-consent tracking.",
+      "recommendedAction": "Move all tracking initialisation behind a clear consent check. Do not perform analytics or storage reads before consent is granted. Show a consent banner and only activate analytics after user opt-in. Remove or rework pre-consent localStorage checks that enable tracking by default.",
+      "grouping": "tracking-consent"
+    },
+    {
+      "file": "src/queries/prisma/team.ts",
+      "line": 87,
+      "type": "transfer:name",
+      "snippet": "prisma.client.team.findMany({\n    where: {\n      deletedAt: null,\n      members: {\n        some: { userId },\n      },\n    },\n    select: {\n      id: true,\n      name: true,\n      logoUrl: true,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent management",
+        "data minimisation",
+        "access control"
+      ],
+      "agentSummary": "Backend data access returns team data (id, name, logoUrl) that may be processed or transferred before consent, risking pre-consent data handling.",
+      "recommendedAction": "Implement server-side consent gating for data queries that return personal data. Enforce consent as a prerequisite for processing/back-end data access. Apply data minimisation by limiting fields returned to what is strictly needed, and ensure access controls are in place. Consider emitting a consent-based API contract and logging consent status for data requests.",
+      "grouping": "data-transfer"
+    },
+    {
+      "file": "src/queries/prisma/user.ts",
+      "line": 16,
+      "type": "transfer:password",
+      "snippet": "prisma.client.user.findUnique({\n    ...criteria,\n    where: {\n      ...criteria.where,\n      ...(showDeleted && { deletedAt: null }),\n    },\n    select: {\n      id: true,\n      username: true,\n      password: includePassword,\n      role: true,\n      createdAt: true,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "critical",
+      "themes": [
+        "data minimisation",
+        "secure data handling",
+        "password hygiene",
+        "access control"
+      ],
+      "agentSummary": "Password is being selected/returned from the database (includePassword) and exposed in API results, risking leakage of sensitive credentials.",
+      "recommendedAction": "Immediately remove any password from queries and API responses. Do not expose passwords; ensure passwords are stored hashed with a strong algorithm and never retrievable in plaintext. Enforce strict access controls, remove includePassword flags, and implement RBAC. Add server-side validation to ensure no sensitive fields are transmitted to clients before consent is obtained.",
+      "grouping": "sensitive-data-exposure"
+    },
+    {
+      "file": "src/queries/sql/events/saveEvent.ts",
+      "line": 95,
+      "type": "transfer:name",
+      "snippet": "prisma.client.websiteEvent.create({\n    data: {\n      id: websiteEventId,\n      websiteId,\n      sessionId,\n      visitId,\n      urlPath: urlPath?.substring(0, URL_LENGTH),\n      urlQuery: urlQuery?.substring(0, URL_LENGTH),\n      utmSource,\n      utmMedium,\n      utmCampaign,\n      utmContent,\n      utmTerm,\n      referrerPath: referrerPath?.substring(0, URL_LENGTH),\n      referrerQuery: referrerQuery?.substring(0, URL_LENGTH),\n      referrerDomain: referrerDomain?.substring(0, URL_LENGTH),\n      pageTitle: pageTitle?.substring(0, PAGE_TITLE_LENGTH),\n      gclid,\n      fbclid,\n      msclkid,\n      ttclid,\n      lifatid,\n      twclid,\n      eventType,\n      eventName: eventName ? eventName?.substring(0, EVENT_NAME_LENGTH) : null,\n      tag,\n      hostname,\n      createdAt,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "data minimisation",
+        "privacy-preserving logging",
+        "consent management"
+      ],
+      "agentSummary": "Event logging stores/refers to URL, query parameters, referrer, and other potentially identifiable data, which may be transferred before consent.",
+      "recommendedAction": "Minimise logging data and obfuscate or redact personally identifiable URL data (paths, query params, referrers) where possible. Gate logging behind consent and consider pseudonymisation. Implement data retention controls, encryption in transit, and access controls for log stores. Document a data processing policy for analytics and logs.",
+      "grouping": "data-logging"
+    },
+    {
+      "file": "src/queries/sql/events/saveRevenue.ts",
+      "line": 24,
+      "type": "transfer:name",
+      "snippet": "prisma.client.revenue.create({\n    data: {\n      id: uuid(),\n      websiteId,\n      sessionId,\n      eventId,\n      eventName,\n      currency,\n      revenue,\n      createdAt,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent management",
+        "data minimisation",
+        "secure transfers"
+      ],
+      "agentSummary": "Revenue/event data (site, session, eventId, etc.) may be created/transferred to backend services before consent, enabling pre-consent processing of analytics-related data.",
+      "recommendedAction": "Apply consent gating for analytics/data collection. Minimise and anonymise or pseudonymise revenue/event data where feasible. Ensure data is transmitted securely (TLS), with access controls and explicit retention limits. Align data collection with a defined purpose and obtain consent prior to processing where required.",
+      "grouping": "data-transfer"
+    }
+  ]
+}
