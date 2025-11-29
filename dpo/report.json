@@ -1,0 +1,781 @@
+{
+  "generatedAt": "2025-11-29T15:28:41.064Z",
+  "root": ".",
+  "detectedFramework": {
+    "framework": "nextjs",
+    "uiLibraries": []
+  },
+  "totals": {
+    "filesScanned": 657,
+    "findings": 27,
+    "nonCompliant": 27,
+    "analytics": 0,
+    "storage": 2
+  },
+  "findings": [
+    {
+      "file": "cypress/e2e/api-team.cy.ts",
+      "line": 31,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n        method: 'POST',\n        url: '/api/teams',\n        headers: {\n          'Content-Type': 'application/json',\n          Authorization: Cypress.env('authorization'),\n        },\n        body: teamCreate,\n      }).then(response => {\n        teamId = response.body[0].id;\n        expect(response.status).to.eq(200);\n        expect(response.body[0]).to.have.property('name', 'cypress');\n        expect(response.body[1]).to.have.property('role', 'team-owner');\n      })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Implement a consent management mechanism to ensure that personal data is not transferred until user consent is obtained. This can be achieved by checking for consent status before making API requests.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/e2e/api-team.cy.ts",
+      "line": 65,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n        method: 'POST',\n        url: `/api/teams/${teamId}`,\n        headers: {\n          'Content-Type': 'application/json',\n          Authorization: Cypress.env('authorization'),\n        },\n        body: teamUpdate,\n      }).then(response => {\n        expect(response.status).to.eq(200);\n        expect(response.body).to.have.property('id', teamId);\n        expect(response.body).to.have.property('name', 'cypressUpdate');\n      })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Ensure that consent is obtained and verified before transferring personal data. Use a consent management platform to track and enforce user consent.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/e2e/api-user.cy.ts",
+      "line": 31,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n      method: 'GET',\n      url: '/api/admin/users',\n      headers: {\n        'Content-Type': 'application/json',\n        Authorization: Cypress.env('authorization'),\n      },\n    }).then(response => {\n      expect(response.status).to.eq(200);\n      expect(response.body.data[0]).to.have.property('id');\n      expect(response.body.data[0]).to.have.property('username');\n      expect(response.body.data[0]).to.have.property('password');\n      expect(response.body.data[0]).to.have.property('role');\n    })",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "critical",
+      "themes": [
+        "consent",
+        "data transfer",
+        "data protection"
+      ],
+      "agentSummary": "Transfers sensitive personal data (password) to backend services before obtaining user consent.",
+      "recommendedAction": "Implement strong encryption for sensitive data and ensure consent is obtained before any data transfer. Consider using hashing for passwords.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 13,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n        method: 'POST',\n        url: '/api/teams',\n        headers: {\n          'Content-Type': 'application/json',\n          Authorization: Cypress.env('authorization'),\n        },\n        body: teamCreate,\n      }).then(response => {\n        teamId = response.body[0].id;\n        expect(response.status).to.eq(200);\n        expect(response.body[0]).to.have.property('name', 'cypress');\n        expect(response.body[1]).to.have.property('role', 'team-owner');\n      })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Implement a consent management system to ensure personal data is only transferred after obtaining explicit user consent.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 33,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n        method: 'POST',\n        url: '/api/websites',\n        headers: {\n          'Content-Type': 'application/json',\n          Authorization: Cypress.env('authorization'),\n        },\n        body: websiteCreate,\n      }).then(response => {\n        websiteId = response.body.id;\n        expect(response.status).to.eq(200);\n        expect(response.body).to.have.property('name', 'Cypress Website');\n        expect(response.body).to.have.property('domain', 'cypress.com');\n      })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Ensure that consent is obtained and verified before transferring personal data. Use a consent management platform to track and enforce user consent.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 51,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n      method: 'POST',\n      url: '/api/websites',\n      headers: {\n        'Content-Type': 'application/json',\n        Authorization: Cypress.env('authorization'),\n      },\n      body: {\n        name: 'Team Website',\n        domain: 'teamwebsite.com',\n        teamId: teamId,\n      },\n    }).then(response => {\n      expect(response.status).to.eq(200);\n      expect(response.body).to.have.property('name', 'Team Website');\n      expect(response.body).to.have.property('domain', 'teamwebsite.com');\n    })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Implement a consent management mechanism to ensure that personal data is not transferred until user consent is obtained.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 51,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n      method: 'POST',\n      url: '/api/websites',\n      headers: {\n        'Content-Type': 'application/json',\n        Authorization: Cypress.env('authorization'),\n      },\n      body: {\n        name: 'Team Website',\n        domain: 'teamwebsite.com',\n        teamId: teamId,\n      },\n    })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Ensure that consent is obtained and verified before transferring personal data. Use a consent management platform to track and enforce user consent.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 74,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n        method: 'POST',\n        url: '/api/websites',\n        headers: {\n          'Content-Type': 'application/json',\n          Authorization: Cypress.env('authorization'),\n        },\n        body: { ...websiteCreate, id: fixedId },\n      }).then(response => {\n        expect(response.status).to.eq(200);\n        expect(response.body).to.have.property('id', fixedId);\n        expect(response.body).to.have.property('name', 'Cypress Website');\n        expect(response.body).to.have.property('domain', 'cypress.com');\n\n        // cleanup\n        cy.request({\n          method: 'DELETE',\n          url: `/api/websites/${fixedId}`,\n          headers: {\n            'Content-Type': 'application/json',\n            Authorization: Cypress.env('authorization'),\n          },\n        });\n      })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Implement a consent management system to ensure personal data is only transferred after obtaining explicit user consent.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 102,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n      method: 'GET',\n      url: '/api/websites',\n      headers: {\n        'Content-Type': 'application/json',\n        Authorization: Cypress.env('authorization'),\n      },\n    }).then(response => {\n      expect(response.status).to.eq(200);\n      expect(response.body.data[0]).to.have.property('id');\n      expect(response.body.data[0]).to.have.property('name');\n      expect(response.body.data[0]).to.have.property('domain');\n    })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Ensure that consent is obtained and verified before transferring personal data. Use a consent management platform to track and enforce user consent.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 118,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n      method: 'GET',\n      url: `/api/websites/${websiteId}`,\n      headers: {\n        'Content-Type': 'application/json',\n        Authorization: Cypress.env('authorization'),\n      },\n    }).then(response => {\n      expect(response.status).to.eq(200);\n      expect(response.body).to.have.property('name', 'Cypress Website');\n      expect(response.body).to.have.property('domain', 'cypress.com');\n    })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Implement a consent management mechanism to ensure that personal data is not transferred until user consent is obtained.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/e2e/api-website.cy.ts",
+      "line": 135,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n        method: 'POST',\n        url: `/api/websites/${websiteId}`,\n        headers: {\n          'Content-Type': 'application/json',\n          Authorization: Cypress.env('authorization'),\n        },\n        body: websiteUpdate,\n      }).then(response => {\n        websiteId = response.body.id;\n        expect(response.status).to.eq(200);\n        expect(response.body).to.have.property('name', 'Cypress Website Updated');\n        expect(response.body).to.have.property('domain', 'cypressupdated.com');\n      })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Ensure that consent is obtained and verified before transferring personal data. Use a consent management platform to track and enforce user consent.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 16,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n      method: 'POST',\n      url: '/api/auth/login',\n      body: {\n        username,\n        password,\n      },\n    })\n      .then(response => {\n        Cypress.env('authorization', `bearer ${response.body.token}`);\n        window.localStorage.setItem('umami.auth', JSON.stringify(response.body.token));\n      })\n      .its('status')\n      .should('eq', 200)",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "critical",
+      "themes": [
+        "consent",
+        "data transfer",
+        "data protection"
+      ],
+      "agentSummary": "Transfers sensitive personal data (password) to backend services before obtaining user consent.",
+      "recommendedAction": "Implement strong encryption for sensitive data and ensure consent is obtained before any data transfer. Consider using hashing for passwords.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 16,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n      method: 'POST',\n      url: '/api/auth/login',\n      body: {\n        username,\n        password,\n      },\n    })\n      .then(response => {\n        Cypress.env('authorization', `bearer ${response.body.token}`);\n        window.localStorage.setItem('umami.auth', JSON.stringify(response.body.token));\n      })\n      .its('status')",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "critical",
+      "themes": [
+        "consent",
+        "data transfer",
+        "data protection"
+      ],
+      "agentSummary": "Transfers sensitive personal data (password) to backend services before obtaining user consent.",
+      "recommendedAction": "Implement strong encryption for sensitive data and ensure consent is obtained before any data transfer. Consider using hashing for passwords.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 16,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n      method: 'POST',\n      url: '/api/auth/login',\n      body: {\n        username,\n        password,\n      },\n    })\n      .then(response => {\n        Cypress.env('authorization', `bearer ${response.body.token}`);\n        window.localStorage.setItem('umami.auth', JSON.stringify(response.body.token));\n      })",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "critical",
+      "themes": [
+        "consent",
+        "data transfer",
+        "data protection"
+      ],
+      "agentSummary": "Transfers sensitive personal data (password) to backend services before obtaining user consent.",
+      "recommendedAction": "Implement strong encryption for sensitive data and ensure consent is obtained before any data transfer. Consider using hashing for passwords.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 26,
+      "type": "tracking-storage",
+      "snippet": "window.localStorage.setItem('umami.auth', JSON.stringify(response.body.token))",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "medium",
+      "themes": [
+        "consent",
+        "tracking"
+      ],
+      "agentSummary": "Tracking or storage executes before consent is confirmed.",
+      "recommendedAction": "Implement a consent management mechanism to ensure that tracking or storage actions are only executed after obtaining explicit user consent.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 16,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n      method: 'POST',\n      url: '/api/auth/login',\n      body: {\n        username,\n        password,\n      },\n    })",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "critical",
+      "themes": [
+        "consent",
+        "data transfer",
+        "data protection"
+      ],
+      "agentSummary": "Transfers sensitive personal data (password) to backend services before obtaining user consent.",
+      "recommendedAction": "Implement strong encryption for sensitive data and ensure consent is obtained before any data transfer. Consider using hashing for passwords.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 34,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n    method: 'POST',\n    url: '/api/websites',\n    headers: {\n      'Content-Type': 'application/json',\n      Authorization: Cypress.env('authorization'),\n    },\n    body: {\n      id: uuid(),\n      createdBy: '41e2b680-648e-4b09-bcd7-3e2b10c06264',\n      name: name,\n      domain: domain,\n    },\n  }).then(response => {\n    expect(response.status).to.eq(200);\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Ensure that consent is obtained and verified before transferring personal data. Use a consent management platform to track and enforce user consent.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 34,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n    method: 'POST',\n    url: '/api/websites',\n    headers: {\n      'Content-Type': 'application/json',\n      Authorization: Cypress.env('authorization'),\n    },\n    body: {\n      id: uuid(),\n      createdBy: '41e2b680-648e-4b09-bcd7-3e2b10c06264',\n      name: name,\n      domain: domain,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Implement a consent management mechanism to ensure that personal data is not transferred until user consent is obtained.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 66,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n    method: 'POST',\n    url: '/api/users',\n    headers: {\n      'Content-Type': 'application/json',\n      Authorization: Cypress.env('authorization'),\n    },\n    body: {\n      username: username,\n      password: password,\n      role: role,\n    },\n  }).then(response => {\n    expect(response.status).to.eq(200);\n  })",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "critical",
+      "themes": [
+        "consent",
+        "data transfer",
+        "data protection"
+      ],
+      "agentSummary": "Transfers sensitive personal data (password) to backend services before obtaining user consent.",
+      "recommendedAction": "Implement strong encryption for sensitive data and ensure consent is obtained before any data transfer. Consider using hashing for passwords.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 66,
+      "type": "transfer:password",
+      "snippet": "cy.request({\n    method: 'POST',\n    url: '/api/users',\n    headers: {\n      'Content-Type': 'application/json',\n      Authorization: Cypress.env('authorization'),\n    },\n    body: {\n      username: username,\n      password: password,\n      role: role,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "critical",
+      "themes": [
+        "consent",
+        "data transfer",
+        "data protection"
+      ],
+      "agentSummary": "Transfers sensitive personal data (password) to backend services before obtaining user consent.",
+      "recommendedAction": "Implement strong encryption for sensitive data and ensure consent is obtained before any data transfer. Consider using hashing for passwords.",
+      "grouping": "first-party"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 97,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n    method: 'POST',\n    url: '/api/teams',\n    headers: {\n      'Content-Type': 'application/json',\n      Authorization: Cypress.env('authorization'),\n    },\n    body: {\n      name: name,\n    },\n  }).then(response => {\n    expect(response.status).to.eq(200);\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Implement a consent management mechanism to ensure that personal data is not transferred until user consent is explicitly obtained. This can be achieved by checking for consent status before executing the request.",
+      "grouping": "transfer"
+    },
+    {
+      "file": "cypress/support/e2e.ts",
+      "line": 97,
+      "type": "transfer:name",
+      "snippet": "cy.request({\n    method: 'POST',\n    url: '/api/teams',\n    headers: {\n      'Content-Type': 'application/json',\n      Authorization: Cypress.env('authorization'),\n    },\n    body: {\n      name: name,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Ensure that the API request is only made after verifying that the user has provided consent for data processing. Use a consent management platform or custom solution to track user consent.",
+      "grouping": "transfer"
+    },
+    {
+      "file": "src/tracker/index.js",
+      "line": 147,
+      "type": "tracking-storage",
+      "snippet": "localStorage.getItem('umami.disabled')",
+      "status": "non-compliant",
+      "reason": "Tracking storage: Tracking or storage executes before consent is confirmed.",
+      "problems": [
+        {
+          "problem": "Tracking storage: Tracking technologies require prior consent (GDPR Art. 7, DPDP Sec. 5)."
+        }
+      ],
+      "classification": "track",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "medium",
+      "themes": [
+        "consent",
+        "tracking"
+      ],
+      "agentSummary": "Tracking or storage executes before consent is confirmed.",
+      "recommendedAction": "Implement a consent management system to check for user consent before accessing or storing data in localStorage. This ensures compliance with regulations requiring consent prior to data processing.",
+      "grouping": "track"
+    },
+    {
+      "file": "src/queries/prisma/team.ts",
+      "line": 87,
+      "type": "transfer:name",
+      "snippet": "prisma.client.team.findMany({\n    where: {\n      deletedAt: null,\n      members: {\n        some: { userId },\n      },\n    },\n    select: {\n      id: true,\n      name: true,\n      logoUrl: true,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Ensure that personal data is only queried and transferred after obtaining explicit user consent. Implement checks to verify consent status before executing database queries.",
+      "grouping": "transfer"
+    },
+    {
+      "file": "src/queries/prisma/user.ts",
+      "line": 16,
+      "type": "transfer:password",
+      "snippet": "prisma.client.user.findUnique({\n    ...criteria,\n    where: {\n      ...criteria.where,\n      ...(showDeleted && { deletedAt: null }),\n    },\n    select: {\n      id: true,\n      username: true,\n      password: includePassword,\n      role: true,\n      createdAt: true,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Password: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Password: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "critical",
+      "themes": [
+        "consent",
+        "data transfer",
+        "data security"
+      ],
+      "agentSummary": "Transfers sensitive personal data (password) to backend services before obtaining user consent.",
+      "recommendedAction": "Sensitive data such as passwords should never be transferred without strong encryption and explicit user consent. Implement encryption for sensitive data and ensure consent is obtained before processing.",
+      "grouping": "transfer"
+    },
+    {
+      "file": "src/queries/sql/events/saveEvent.ts",
+      "line": 95,
+      "type": "transfer:name",
+      "snippet": "prisma.client.websiteEvent.create({\n    data: {\n      id: websiteEventId,\n      websiteId,\n      sessionId,\n      visitId,\n      urlPath: urlPath?.substring(0, URL_LENGTH),\n      urlQuery: urlQuery?.substring(0, URL_LENGTH),\n      utmSource,\n      utmMedium,\n      utmCampaign,\n      utmContent,\n      utmTerm,\n      referrerPath: referrerPath?.substring(0, URL_LENGTH),\n      referrerQuery: referrerQuery?.substring(0, URL_LENGTH),\n      referrerDomain: referrerDomain?.substring(0, URL_LENGTH),\n      pageTitle: pageTitle?.substring(0, PAGE_TITLE_LENGTH),\n      gclid,\n      fbclid,\n      msclkid,\n      ttclid,\n      lifatid,\n      twclid,\n      eventType,\n      eventName: eventName ? eventName?.substring(0, EVENT_NAME_LENGTH) : null,\n      tag,\n      hostname,\n      createdAt,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Implement a consent management system to ensure that event data is only saved after obtaining user consent. This can involve checking consent status before executing the save operation.",
+      "grouping": "transfer"
+    },
+    {
+      "file": "src/queries/sql/events/saveRevenue.ts",
+      "line": 24,
+      "type": "transfer:name",
+      "snippet": "prisma.client.revenue.create({\n    data: {\n      id: uuid(),\n      websiteId,\n      sessionId,\n      eventId,\n      eventName,\n      currency,\n      revenue,\n      createdAt,\n    },\n  })",
+      "status": "non-compliant",
+      "reason": "Name: Transfers personal data to backend services before consent.",
+      "problems": [
+        {
+          "problem": "Name: Transferring personal data requires a lawful basis (GDPR Art. 6, DPDP Sec. 7)."
+        }
+      ],
+      "classification": "transfer",
+      "regulations": [
+        "GDPR",
+        "DPDP",
+        "CCPA/CPRA"
+      ],
+      "source": "first-party",
+      "severity": "high",
+      "themes": [
+        "consent",
+        "data transfer"
+      ],
+      "agentSummary": "Transfers personal data to backend services before obtaining user consent.",
+      "recommendedAction": "Ensure that revenue data is only processed and transferred after obtaining explicit user consent. Implement checks to verify consent status before executing database operations.",
+      "grouping": "transfer"
+    }
+  ]
+}
