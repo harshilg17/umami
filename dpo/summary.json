@@ -1,0 +1,29 @@
+{
+  "totals": {
+    "all": 27,
+    "firstParty": 27,
+    "vendor": 0
+  },
+  "byClassification": [
+    {
+      "type": "transfer",
+      "firstParty": 25,
+      "vendor": 0
+    },
+    {
+      "type": "track",
+      "firstParty": 2,
+      "vendor": 0
+    }
+  ],
+  "topPaths": [
+    {
+      "path": "cypress",
+      "count": 22
+    },
+    {
+      "path": "src",
+      "count": 5
+    }
+  ]
+}
