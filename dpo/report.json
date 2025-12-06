@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2025-11-29T16:55:33.629Z",
+  "generatedAt": "2025-12-06T11:43:28.224Z",
   "root": ".",
   "detectedFramework": {
     "framework": "nextjs",
@@ -34,12 +34,14 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Consent & Legal Basis",
+        "Data Minimization",
+        "Data Transfers",
+        "Security & Encryption"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Implement consent management to ensure user consent is obtained before any data transfer. Consider using a consent banner or modal.",
-      "grouping": "data protection"
+      "agentSummary": "Transfers personal data to backend services before user consent.",
+      "recommendedAction": "Implement a consent gate before any API calls that transmit user data. Capture explicit user consent via a CMP (Consent Management Platform) and enforce it server-side. Minimize payloads to only what is strictly necessary, and ensure data transfers occur only after consent. Sanitize test data and restrict access to production-like endpoints during testing. Prefer token-based authentication with short-lived tokens over broad data exposure.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/e2e/api-team.cy.ts",
@@ -62,12 +64,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Consent & Legal Basis",
+        "Data Minimization",
+        "Data Transfers"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Ensure that user consent is obtained prior to sending any personal data to backend services. Implement a consent management system.",
-      "grouping": "data protection"
+      "agentSummary": "Transfers updated team data to backend services before user consent.",
+      "recommendedAction": "Require explicit consent prior to processing or updating any personal data via API calls. Gate endpoints with consent checks, implement server-side validation to reject unauthorised pre-consent requests, and apply data minimization (only essential fields). Review test fixtures to avoid leaking PII.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/e2e/api-user.cy.ts",
@@ -88,14 +91,15 @@
         "CCPA/CPRA"
       ],
       "source": "first-party",
-      "severity": "high",
+      "severity": "critical",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Security & Authentication",
+        "Data Minimization",
+        "Credential Handling"
       ],
-      "agentSummary": "Transfers personal data, including passwords, to backend services before consent.",
-      "recommendedAction": "Obtain explicit user consent before transferring any personal data, especially sensitive information like passwords. Implement a secure authentication flow.",
-      "grouping": "data protection"
+      "agentSummary": "API response includes a password field for users, exposing credentials.",
+      "recommendedAction": "Remove password from API responses entirely. Do not expose credentials or authentication material in any API payload. Implement secure authentication flows (tokens, short-lived sessions) and ensure proper role-based access controls. Audit all endpoints to guarantee no sensitive fields are returned, and enable encryption in transit (HTTPS).",
+      "grouping": "Sensitive Data Exposure"
     },
     {
       "file": "cypress/e2e/api-website.cy.ts",
@@ -118,12 +122,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Consent & Legal Basis",
+        "Data Minimization",
+        "Data Transfers"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Implement a consent mechanism to ensure that personal data is not sent to backend services without prior user consent.",
-      "grouping": "data protection"
+      "agentSummary": "Transfers website-related data to backend services before consent.",
+      "recommendedAction": "Enforce consent gating for API calls that create or modify website data. Minimise transmitted fields and ensure consent is obtained prior to processing. Validate inputs on the server and sanitize responses to avoid leaking PII.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/e2e/api-website.cy.ts",
@@ -146,12 +151,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Consent & Legal Basis",
+        "Data Minimization",
+        "Data Transfers"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Ensure that user consent is obtained before transferring personal data. Use a consent management tool to facilitate this.",
-      "grouping": "data protection"
+      "agentSummary": "Transfers website creation data to backend services before consent.",
+      "recommendedAction": "Require explicit user consent before processing website creation data. Gate the /api/teams or similar endpoints behind consent, and limit payload to essential fields only. Implement server-side consent checks and log data processing events for accountability.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/e2e/api-website.cy.ts",
@@ -174,12 +180,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Consent & Legal Basis",
+        "Data Minimization",
+        "Data Transfers"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Implement a consent management system to ensure that personal data is only sent after obtaining user consent.",
-      "grouping": "data protection"
+      "agentSummary": "Transfers website-related data including team associations before consent.",
+      "recommendedAction": "Gate website creation requests with consent, minimize data, and ensure server-side validation enforces consent. Review data flow to avoid unnecessary exposure of team associations in responses.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/e2e/api-website.cy.ts",
@@ -202,12 +209,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Consent & Legal Basis",
+        "Data Minimization",
+        "Data Transfers"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Ensure that consent is obtained before any personal data transfer. Implement a consent management solution.",
-      "grouping": "data protection"
+      "agentSummary": "Duplicate pre-consent transfer of website data to backend services.",
+      "recommendedAction": "Consolidate API flows to ensure consent is captured before any data transfer. Remove redundant requests in tests and ensure all endpoints enforce consent checks. Apply data minimization to payloads.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/e2e/api-website.cy.ts",
@@ -230,12 +238,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Consent & Legal Basis",
+        "Data Minimization",
+        "Data Transfers"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Implement a consent mechanism to ensure that personal data is not sent to backend services without prior user consent.",
-      "grouping": "data protection"
+      "agentSummary": "Transfers website data with fixed ID prior to consent.",
+      "recommendedAction": "Introduce consent gating for update/create operations. Ensure fixed IDs or identifiers are not processed until consent is established. Limit response payloads and remove sensitive fields.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/e2e/api-website.cy.ts",
@@ -258,12 +267,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Consent & Legal Basis",
+        "Data Minimization",
+        "Data Transfers"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Ensure that user consent is obtained before transferring personal data. Use a consent management tool to facilitate this.",
-      "grouping": "data protection"
+      "agentSummary": "GET websites returns list including IDs, names, and domains before consent.",
+      "recommendedAction": "Guard read operations with consent where required by policy. Apply data minimization on responses, and ensure tests do not exercise production-like endpoints without consent. Consider masking or omitting domains where not essential.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/e2e/api-website.cy.ts",
@@ -286,12 +296,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Consent & Legal Basis",
+        "Data Minimization",
+        "Data Transfers"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Implement a consent management system to ensure that personal data is only sent after obtaining user consent.",
-      "grouping": "data protection"
+      "agentSummary": "GET website by ID exposes website details before consent.",
+      "recommendedAction": "Require consent for data retrieval and limit returned fields to what is strictly necessary. Ensure endpoints enforce consent in tests and production alike. Sanitize responses.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/e2e/api-website.cy.ts",
@@ -314,12 +325,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Consent & Legal Basis",
+        "Data Minimization",
+        "Data Transfers"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Ensure that consent is obtained before any personal data transfer. Implement a consent management solution.",
-      "grouping": "data protection"
+      "agentSummary": "Updates to website data transferred before consent.",
+      "recommendedAction": "Gate update operations behind explicit user consent. Minimize payload, validate server-side, and remove unnecessary fields from responses. Implement consent logging for accountability.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/support/e2e.ts",
@@ -342,12 +354,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Consent & Legal Basis",
+        "Security & Authentication",
+        "Data Minimization"
       ],
-      "agentSummary": "Transfers personal data, including passwords, to backend services before consent.",
-      "recommendedAction": "Obtain explicit user consent before transferring any personal data, especially sensitive information like passwords. Implement a secure authentication flow.",
-      "grouping": "data protection"
+      "agentSummary": "Login request transmits password to backend before consent.",
+      "recommendedAction": "Do not send passwords in test or production requests without explicit consent. Move to secure, client-side authentication flows with tokens. Ensure communications are over HTTPS and implement CSRF protections where applicable. Sanitize test credentials and use environment-based secrets.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/support/e2e.ts",
@@ -370,12 +383,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Security & Authentication",
+        "Data Minimization",
+        "Consent"
       ],
-      "agentSummary": "Transfers personal data, including passwords, to backend services before consent.",
-      "recommendedAction": "Obtain explicit user consent before transferring any personal data, especially sensitive information like passwords. Implement a secure authentication flow.",
-      "grouping": "data protection"
+      "agentSummary": "Password appears in login requests before consent.",
+      "recommendedAction": "Eliminate password transmission for pre-consent flows. Use a pre-authentication step or staged consent before credential transmission. Implement secure token-based sessions and ensure credentials are never logged or echoed in responses.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/support/e2e.ts",
@@ -398,12 +412,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Security & Authentication",
+        "Data Minimization",
+        "Consent"
       ],
-      "agentSummary": "Transfers personal data, including passwords, to backend services before consent.",
-      "recommendedAction": "Obtain explicit user consent before transferring any personal data, especially sensitive information like passwords. Implement a secure authentication flow.",
-      "grouping": "data protection"
+      "agentSummary": "Password appears in login requests before consent (duplicate).",
+      "recommendedAction": "Same remediation as other login flow findings: remove passwords from requests/responses, avoid pre-consent credential handling, switch to token-based auth with explicit consent gating.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/support/e2e.ts",
@@ -426,12 +441,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "tracking"
+        "Consent & Legal Basis",
+        "Data Minimization",
+        "Tracking & Cookies"
       ],
-      "agentSummary": "Tracking or storage executes before consent is confirmed.",
-      "recommendedAction": "Implement a consent management system to ensure that tracking or storage of personal data only occurs after obtaining user consent.",
-      "grouping": "data protection"
+      "agentSummary": "Tracking storage is set before user consent is obtained.",
+      "recommendedAction": "Halt localStorage/cookie-based tracking until consent is captured. Implement a consent banner and CMP-driven cookies. Use feature flags to disable analytics until consent is granted. Ensure data processing aligns with GDPR/DPDP/CCPA requirements.",
+      "grouping": "Pre-consent Tracking"
     },
     {
       "file": "cypress/support/e2e.ts",
@@ -454,12 +470,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Security & Authentication",
+        "Consent",
+        "Data Minimization"
       ],
-      "agentSummary": "Transfers personal data, including passwords, to backend services before consent.",
-      "recommendedAction": "Obtain explicit user consent before transferring any personal data, especially sensitive information like passwords. Implement a secure authentication flow.",
-      "grouping": "data protection"
+      "agentSummary": "Password authentication request sent before consent (duplicate).",
+      "recommendedAction": "Consolidate remediation for authentication: defer password-based requests until consent or use pre-authenticated session tokens obtained post-consent. Ensure transport security and audit trails.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/support/e2e.ts",
@@ -482,12 +499,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Consent & Legal Basis",
+        "Data Minimization",
+        "Data Transfers"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Implement a consent mechanism to ensure that personal data is not sent to backend services without prior user consent.",
-      "grouping": "data protection"
+      "agentSummary": "Transfers personal data to backend services before consent (website creation).",
+      "recommendedAction": "Enforce consent gating for website creation and updates. Minimise transmitted data and sanitize responses. Validate consent at server level and apply RBAC for test operations.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/support/e2e.ts",
@@ -510,12 +528,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Consent & Legal Basis",
+        "Data Minimization",
+        "Data Transfers"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Ensure that consent is obtained before any personal data transfer. Implement a consent management solution.",
-      "grouping": "data protection"
+      "agentSummary": "Transfers personal data to backend services before consent (duplicate).",
+      "recommendedAction": "Same as prior: gate against consent, minimize data, sanitize, and enforce server-side consent checks.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/support/e2e.ts",
@@ -538,12 +557,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Security & Authentication",
+        "Consent",
+        "Data Minimization"
       ],
-      "agentSummary": "Transfers personal data, including passwords, to backend services before consent.",
-      "recommendedAction": "Obtain explicit user consent before transferring any personal data, especially sensitive information like passwords. Implement a secure authentication flow.",
-      "grouping": "data protection"
+      "agentSummary": "Creation of user data (username/password/role) sent to backend before consent.",
+      "recommendedAction": "Refactor to remove passwords from requests; implement token-based auth after consent; gate all user-creation endpoints behind explicit consent; ensure test data does not expose credentials.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/support/e2e.ts",
@@ -566,12 +586,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "Security & Authentication",
+        "Consent",
+        "Data Minimization"
       ],
-      "agentSummary": "Transfers personal data, including passwords, to backend services before consent.",
-      "recommendedAction": "Obtain explicit user consent before transferring any personal data, especially sensitive information like passwords. Implement a secure authentication flow.",
-      "grouping": "data protection"
+      "agentSummary": "Duplicate pre-consent user data transfer (password exposure risk).",
+      "recommendedAction": "Apply the same remediation as above for password handling and pre-consent data transfers; enforce consent gating and data minimization.",
+      "grouping": "Data Transfer & Consent"
     },
     {
       "file": "cypress/support/e2e.ts",
@@ -594,12 +615,14 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "consent",
+        "data transfer",
+        "privacy by design",
+        "testing/QA"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Implement consent management to ensure user consent is obtained before any data transfer. Utilize a consent banner that complies with GDPR, DPDP, and CCPA/CPRA.",
-      "grouping": "first-party"
+      "agentSummary": "Test automation transfers personal data to backend services before user consent is obtained, enabling processing outside a consented privacy state.",
+      "recommendedAction": "1) Remove or mock real data transfers in e2e tests; use synthetic/test data or mock backend endpoints. 2) Gate any API calls handling personal data behind a explicit consent state in the app, even in tests. 3) If testing consent flows, simulate consent without sending real user data or use a dedicated test dataset with minimized fields. 4) Ensure production code enforces consent before any data transfer; implement a consent-check wrapper around backend requests. 5) Review data minimization and log only non-identifiable test artifacts.",
+      "grouping": "Consent and data transfer in tests"
     },
     {
       "file": "cypress/support/e2e.ts",
@@ -622,12 +645,14 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "consent",
+        "data transfer",
+        "privacy by design",
+        "testing/QA"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Implement consent management to ensure user consent is obtained before any data transfer. Utilize a consent banner that complies with GDPR, DPDP, and CCPA/CPRA.",
-      "grouping": "first-party"
+      "agentSummary": "Duplicate e2e test instance performing a data transfer without confirmed user consent.",
+      "recommendedAction": "1) Align both findings by eliminating real data transfers in tests or wrap both calls with a consent-check. 2) Use test doubles or mocks for backend endpoints. 3) Ensure production code enforces consent before any data transfer. 4) Add test-specific guards to prevent unintended leakage of PII in logs or network requests.",
+      "grouping": "Consent and data transfer in tests"
     },
     {
       "file": "src/tracker/index.js",
@@ -650,12 +675,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "tracking"
+        "consent management",
+        "tracking/analytics",
+        "data minimization"
       ],
-      "agentSummary": "Tracking or storage executes before consent is confirmed.",
-      "recommendedAction": "Delay any tracking or storage operations until user consent is explicitly obtained. Implement a consent management solution.",
-      "grouping": "first-party"
+      "agentSummary": "Tracking/storage logic executes before user consent is confirmed, enabling analytics before opt-in.",
+      "recommendedAction": "1) Implement a consent check prior to any tracking initialization. 2) Gate localStorage flags and analytics loading behind a consent state (e.g., require explicit UMAMI-enabled consent). 3) Integrate with a CMP (Consent Management Platform) and respect do-not-track preferences. 4) Ensure data collected prior to consent is not transmitted. 5) Review data minimization and retention for analytics data.",
+      "grouping": "Consent management for tracking"
     },
     {
       "file": "src/queries/prisma/team.ts",
@@ -678,12 +704,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "consent",
+        "data minimization",
+        "data access control"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Ensure that personal data is not transferred until user consent is received. Implement a consent management system.",
-      "grouping": "first-party"
+      "agentSummary": "Query fetches team data that may include personal data before consent, enabling processing without a consented basis.",
+      "recommendedAction": "1) Gate data access on a recorded consent state; only fetch personal data after consent. 2) Apply data minimization by selecting only fields strictly necessary; avoid exposing unnecessary PII (e.g., omit or securely redact fields). 3) Centralize consent checks in a serverless/middleware layer before data retrieval. 4) Implement audit logging for data access and ensure privacy-by-design in data models.",
+      "grouping": "Data access before consent"
     },
     {
       "file": "src/queries/prisma/user.ts",
@@ -704,14 +731,16 @@
         "CCPA/CPRA"
       ],
       "source": "first-party",
-      "severity": "high",
+      "severity": "critical",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "sensitive data handling",
+        "consent",
+        "security",
+        "data minimization"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Implement a consent management system to ensure user consent is obtained before transferring personal data.",
-      "grouping": "first-party"
+      "agentSummary": "Password data is being transferred/read from backend calls before consent, exposing highly sensitive information.",
+      "recommendedAction": "1) Immediately remove password fields from queries; never select or transfer passwords or password hashes to clients. 2) Use dedicated authentication/authorization services; keep authentication data strictly server-side. 3) If passwords are needed for authentication, store only salted hashes and never expose them; enforce strict access controls and logging. 4) Conduct a security review to ensure no plaintext passwords are logged or transmitted, and implement data minimization and encryption in transit.",
+      "grouping": "Sensitive data exposure"
     },
     {
       "file": "src/queries/sql/events/saveEvent.ts",
@@ -734,12 +763,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "consent",
+        "data minimization",
+        "PII handling"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Ensure that personal data is not transferred until user consent is received. Implement a consent management system.",
-      "grouping": "first-party"
+      "agentSummary": "Event data saved includes URL paths, query strings, and referrers, potentially containing PII, being processed before consent.",
+      "recommendedAction": "1) Redact or truncate URL/path and query data; avoid storing full URLs or referrer data unless strictly necessary. 2) Gate event capture behind user consent or a privacy policy-validated setting. 3) Ensure transport encryption (TLS) and secure storage practices. 4) Implement data retention limits and access controls for event data.",
+      "grouping": "Data collection before consent"
     },
     {
       "file": "src/queries/sql/events/saveRevenue.ts",
@@ -762,12 +792,13 @@
       "source": "first-party",
       "severity": "high",
       "themes": [
-        "consent enforcement",
-        "data transfer"
+        "consent",
+        "data minimization",
+        "financial data privacy"
       ],
-      "agentSummary": "Transfers personal data to backend services before consent.",
-      "recommendedAction": "Implement a consent management system to ensure user consent is obtained before transferring personal data.",
-      "grouping": "first-party"
+      "agentSummary": "Revenue-related event data is transferred before user consent, potentially exposing financial identifiers and personal data.",
+      "recommendedAction": "1) Gate revenue event collection behind explicit user consent; minimize fields collected (e.g., exclude sensitive financial identifiers). 2) Use secure transmission and storage; apply least privilege access. 3) Consider using a separate, consented analytics pipeline and pseudonymize data where possible. 4) Enforce data retention policies and regular privacy impact assessments for analytics-related revenue events.",
+      "grouping": "Data collection before consent"
     }
   ]
 }
